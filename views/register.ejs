@@ -1,0 +1,29 @@
+<%- include('header'); %>
+<%- include('nav'); %>
+<main>
+<h3>
+    Sign Up
+</h3>
+
+<% if (locals.errors && errors.length > 0) { %>
+    <div style="color: #d9534f; margin-bottom: 20px; font-weight: bold; background-color: #f2dede; border: 1px solid #ebccd1; padding: 10px; border-radius: 4px;">
+        <ul style="margin: 0; padding-left: 20px;">
+            <% errors.forEach(function(error) { %>
+                <li><%= error %></li>
+            <% }); %>
+        </ul>
+    </div>
+<% } %>
+
+<form action="/register" method="POST">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="<%= locals.data ? data.username : '' %>">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" value="<%= locals.data ? data.email : '' %>">
+    <label for="phone">Phone</label>
+    <input type="text" name="phone" id="phone" value="<%= locals.data ? data.phone : '' %>">
+    <button class="btn btn-success">Submit</button>
+</form>
+</main>
